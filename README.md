@@ -14,7 +14,7 @@ A beginner-friendly React + Vite project designed so each developer can take own
 
 	```bash
 	git clone <your-repo-url>
-	cd kalos-techies
+	cd kalos-tech
 	```
 
 2. Install dependencies:
