@@ -1,7 +1,7 @@
 function YourPageHerePage() {
   return (
     <section>
-      <h2>Your page here</h2>
+      <h2>Playground</h2>
       <p>
         This web app is intentionally simple so that you can quickly start developing your ideas.
       </p>

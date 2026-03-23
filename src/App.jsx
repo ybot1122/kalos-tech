@@ -12,7 +12,7 @@ function App() {
   const navigationItems = [
     { to: '/', label: 'Home' },
     { to: '/verse-memory-tool', label: 'Verse Memory Tool' },
-    { to: '/your-page-here', label: 'Your page here' },
+    { to: '/your-page-here', label: 'Playground' },
   ]
 
   const currentPageLabel =
