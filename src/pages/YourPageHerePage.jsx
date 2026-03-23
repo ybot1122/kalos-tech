@@ -7,7 +7,7 @@ function YourPageHerePage() {
       </p>
       <ul className="info-list">
         <li>Read the repository README for setup and contribution steps.</li>
-        <li>https://github.com/johnmalbert/kalos-techies.git</li>
+        <li>https://github.com/johnmalbert/kalos-tech.git</li>
         <li>Create a new component in src/pages for your feature.</li>
         <li>Add your route in src/App.jsx so it appears in the navigation.</li>
       </ul>
@@ -15,8 +15,8 @@ function YourPageHerePage() {
       <h3>Run locally</h3>
       <p>Use these commands to clone the project and start the Vite dev server.</p>
       <pre className="setup-commands">
-        <code>{`git clone https://github.com/johnmalbert/kalos-techies.git
-cd kalos-techies
+        <code>{`git clone https://github.com/johnmalbert/kalos-tech.git
+cd kalos-tech
 npm install
 npm run dev`}</code>
       </pre>
