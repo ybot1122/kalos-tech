@@ -53,7 +53,13 @@ function VerseMemoryToolPage() {
         Choose a sermon date, then click the card to flip between reference and verse text.
       </p>
 
-      <select id="verse-date" value={selectedDate} onChange={handleDateChange}>
+      <select
+        id="verse-date"
+        value={selectedDate}
+        onChange={handleDateChange}
+        title={selectedCollectionLabel}
+        aria-label={`Sermon date: ${selectedCollectionLabel}`}
+      >
         {dateOptions.map((option) => (
           <option key={option.dateKey} value={option.dateKey}>
             {option.label}
@@ -67,7 +73,7 @@ function VerseMemoryToolPage() {
         <>
           <button type="button" className="flash-card" onClick={flipCard}>
             <span className="flash-card-label">
-              {showReference ? 'Reference side' : 'Verse side'}
+              {showReference ? 'Reference' : 'Verse'}
             </span>
             <span className={`flash-card-content ${showReference ? 'flash-card-reference' : ''}`}>
               {showReference ? reference : verseText}
