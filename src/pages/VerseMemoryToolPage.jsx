@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import verses from "../data/verses.json";
-import { useBibleVerse, translations } from "../hooks/useBibleVerse";
+import { useBibleVerse } from "../hooks/useBibleVerse";
+import { TranslationDropdown } from "../components/TranslationDropdown";
 
 function parseReference(reference) {
   if (!reference) return { book: "", chapter: 0, startVerse: 0, endVerse: 0 };
@@ -30,9 +31,7 @@ function VerseMemoryToolPage() {
   );
   const [index, setIndex] = useState(0);
   const [showReference, setShowReference] = useState(true);
-  const [selectedTranslation, setSelectedTranslation] = useState(
-    translations[0].id,
-  );
+  const [selectedTranslation, setSelectedTranslation] = useState("");
 
   const verseCards = useMemo(() => {
     if (!selectedDate || !verses[selectedDate]) {
@@ -77,10 +76,6 @@ function VerseMemoryToolPage() {
     setShowReference(true);
   }
 
-  function handleTranslationChange(event) {
-    setSelectedTranslation(event.target.value);
-  }
-
   return (
     <section className="verse-tool">
       <h2>Verse Memory Tool</h2>
@@ -103,19 +98,10 @@ function VerseMemoryToolPage() {
         ))}
       </select>
 
-      <select
-        id="translation"
-        value={selectedTranslation}
-        onChange={handleTranslationChange}
-        title="Select Bible Translation"
-        aria-label="Select Bible Translation"
-      >
-        {translations.map((translation) => (
-          <option key={translation.id} value={translation.id}>
-            {translation.name}
-          </option>
-        ))}
-      </select>
+      <TranslationDropdown
+        selectedTranslation={selectedTranslation}
+        onTranslationChange={setSelectedTranslation}
+      />
 
       {verseCards.length === 0 ? (
         <p>No verses are available for this date yet.</p>
