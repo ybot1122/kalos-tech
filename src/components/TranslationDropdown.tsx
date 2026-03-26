@@ -33,10 +33,15 @@ export function TranslationDropdown({
           throw new Error("Failed to fetch Bible versions");
         }
         const data: BibleVersion[] = await response.json();
-        setVersions(data);
+        const filteredData = data.filter((version) =>
+          ["ASV", "LSV", "WEBUS", "KJVCPB"].includes(
+            version.localVersionAbbreviation,
+          ),
+        );
+        setVersions(filteredData);
         // Set default to first version if none selected
-        if (!selectedTranslation && data.length > 0) {
-          onTranslationChange(data[0].id);
+        if (!selectedTranslation && filteredData.length > 0) {
+          onTranslationChange(filteredData[0].id);
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Unknown error");

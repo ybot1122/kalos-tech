@@ -1,43 +1,5 @@
 import { useState, useEffect } from "react";
 
-const bookMap: Record<string, string> = {
-  "1 Corinthians": "1CO",
-  "2 Corinthians": "2CO",
-  Jeremiah: "JER",
-  Revelation: "REV",
-  Matthew: "MAT",
-  Daniel: "DAN",
-  Proverbs: "PRO",
-  Psalm: "PSA",
-  Luke: "LUK",
-  Galatians: "GAL",
-  Titus: "TIT",
-  Romans: "ROM",
-  "2 Thessalonians": "2TH",
-  James: "JAS",
-  John: "JHN",
-};
-
-const translations: Array<{ id: string; name: string }> = [
-  { id: "06125adad2d5898a-01", name: "NIV" },
-  { id: "59cdb8a09ad5a8aa-01", name: "ESV" },
-  { id: "de4e12af7f28f599-01", name: "KJV" },
-  { id: "7142879509583d59-01", name: "NLT" },
-];
-
-function getPassageId(
-  book: string,
-  chapter: number,
-  startVerse: number,
-  endVerse: number,
-) {
-  const abbr = bookMap[book];
-  if (!abbr) return "";
-  const versePart =
-    startVerse === endVerse ? `${startVerse}` : `${startVerse}-${endVerse}`;
-  return `${abbr}.${chapter}.${versePart}`;
-}
-
 export function useBibleVerse(
   book: string,
   chapter: number,
@@ -55,18 +17,27 @@ export function useBibleVerse(
         return;
       }
       setLoading(true);
-      const passageId = getPassageId(book, chapter, startVerse, endVerse);
-      if (!passageId) {
-        setVerseText("Unsupported reference");
-        setLoading(false);
-        return;
-      }
+      const abbr = book.toLowerCase().replace(/\s+/g, "");
       try {
         const response = await fetch(
-          `https://api.scripture.api.bible/v1/bibles/${selectedTranslation}/passages/${passageId}?content-type=text`,
+          `https://cdn.jsdelivr.net/gh/wldeh/bible-api/bibles/${selectedTranslation}/books/${abbr}/chapters/${chapter}.json`,
         );
         const data = await response.json();
-        setVerseText(data.data?.content || "Verse not found");
+
+        // Extract verses in the specified range from the data array
+        const versesInRange: string[] = [];
+        if (data.data && Array.isArray(data.data)) {
+          for (const verseData of data.data) {
+            const verseNum = parseInt(verseData.verse, 10);
+            if (verseNum >= startVerse && verseNum <= endVerse) {
+              versesInRange.push(`${verseNum} ${verseData.text}`);
+            }
+          }
+        }
+        setVerseText(
+          versesInRange.join(" ") ||
+            "This verse range is not available in the selected translation.",
+        );
       } catch (error) {
         console.error("Error fetching verse:", error);
         setVerseText("Error loading verse");
@@ -80,5 +51,3 @@ export function useBibleVerse(
 
   return { verseText, loading };
 }
-
-export { translations };
